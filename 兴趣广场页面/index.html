@@ -337,7 +337,7 @@
 
         .section-header.green .section-badge-img {
             margin-left: -40px;
-            margin-right: 45px;
+            margin-right: 50px;
         }
 
         .section-header.blue {
@@ -347,11 +347,41 @@
         .section-header.blue .section-badge-img {
             width: auto;
             height: 35px;
-            margin-right: 0px;
+            margin-right: -10px;
         }
 
         .section-header.yellow {
             background: rgba(248, 184, 64, 0.25);
+        }
+
+        .section-header.pink {
+            background: rgba(255, 175, 165, 0.35);
+        }
+
+        .section-header.pink .section-underline path {
+            stroke: #FF6B5C;
+        }
+
+        .section-header.pink .section-badge-img {
+            width: auto;
+            height: 38px;
+            margin-left: -10px;
+            margin-right: -12px;
+        }
+
+        .section-header.niche {
+            background: rgba(170, 195, 245, 0.4);
+        }
+
+        .section-header.niche .section-underline path {
+            stroke: #6B8FE6;
+        }
+
+        .section-header.niche .section-badge-img {
+            width: auto;
+            height: 38px;
+            margin-left: -10px;
+            margin-right: -2px;
         }
 
         .section-header-content {
@@ -447,7 +477,7 @@
         .section-header.porsche .section-badge-img {
             width: 37px;
             height: 30px;
-            margin-left: -40px;
+            margin-left: -35px;
             margin-right: 35px;
         }
 
@@ -523,6 +553,24 @@
             font-size: 12px;
             font-weight: 600;
             color: #ffffff;
+            line-height: 14.4px;
+        }
+
+        .followed-btn {
+            width: 54px;
+            height: 24px;
+            background: #ECECEC;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .followed-btn span {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999999;
             line-height: 14.4px;
         }
 
@@ -967,6 +1015,191 @@
                                 </div>
                             </div>
                             <p class="card-desc">用一杯手冲咖啡开始美好的一天</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hot Section -->
+            <div class="card-section">
+                <div class="section-header pink">
+                    <div class="section-header-content">
+                        <div class="section-title-wrapper">
+                            <span class="section-title">当前全网热门兴趣</span>
+                            <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        </div>
+                        <div class="section-badge">
+                            <span class="section-badge-text">HOT</span>
+                            <img class="section-badge-img" src="assets/hot.png" alt="hot">
+                        </div>
+                    </div>
+                </div>
+                <div class="cards-container">
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-art-1.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">露营装备</span>
+                                        <span class="card-subtitle">4w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">在山野之间，寻找一套理想的生活装备</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-ai-1.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">钟文泽</span>
+                                        <span class="card-subtitle">1.2w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">用专业视角，重新定义科技的质感与美学</p>
+                        </div>
+                    </div>
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-1.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">秘境徒步</span>
+                                        <span class="card-subtitle">3.6w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">探尽人迹罕至之地，遇见最辽阔的自己</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-art-2.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">家居美学</span>
+                                        <span class="card-subtitle">2.4w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">于一方天地中，安放一份惬意生活</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Niche Section -->
+            <div class="card-section">
+                <div class="section-header niche">
+                    <div class="section-header-content">
+                        <div class="section-title-wrapper">
+                            <span class="section-title">隐藏的宝藏小众兴趣</span>
+                            <img class="section-underline" src="assets/Vector 11.svg" alt="">
+                        </div>
+                        <div class="section-badge">
+                            <span class="section-badge-text">Niche</span>
+                            <img class="section-badge-img" src="assets/baozang.png" alt="treasure">
+                        </div>
+                    </div>
+                </div>
+                <div class="cards-container">
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-art-3.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">茶学文化</span>
+                                        <span class="card-subtitle">1.2w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="followed-btn">
+                                    <span>已关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">一盏清茶之间，品味东方的静与雅</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/image 23.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">高尔夫</span>
+                                        <span class="card-subtitle">1124人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">阳光草坪上，寻找力量与节奏的完美曲线</p>
+                        </div>
+                    </div>
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-5.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">观赏鱼养殖</span>
+                                        <span class="card-subtitle">8965人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">让鱼缸成为家中流动的山水画卷</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-6.png" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">禅修冥想</span>
+                                        <span class="card-subtitle">6320人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">禅修一刻，让心安住于此时此地</p>
                         </div>
                     </div>
                 </div>
