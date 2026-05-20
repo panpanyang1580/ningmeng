@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>兴趣广场</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 10.72%, #f5f5f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page {
+            max-width: 375px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Background with blur ellipses */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .ellipse {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .ellipse-1 {
+            width: 341px;
+            height: 341px;
+            background: rgba(255, 248, 211, 0.3);
+            top: -4px;
+            left: 49px;
+        }
+
+        .ellipse-2 {
+            width: 341px;
+            height: 243px;
+            background: rgba(255, 181, 182, 0.38);
+            top: -4px;
+            left: 129px;
+        }
+
+        .ellipse-3 {
+            width: 341px;
+            height: 341px;
+            background: rgba(255, 220, 188, 0.2);
+            top: -154px;
+            left: -61px;
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 12px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Sticky Header Container */
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .page-header.is-scrolled {
+            background: #f5f5f5;
+            padding-bottom: 12px;
+        }
+
+        .page-header .search-bar {
+            margin: 12px 12px 0;
+        }
+
+        /* Top navigation bar */
+        .top-nav {
+            width: 100%;
+            height: 45px;
+            background: transparent;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            position: relative;
+        }
+
+        .nav-back {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333333;
+            line-height: 24px;
+        }
+
+        .nav-create {
+            position: absolute;
+            right: 15px;
+            top: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-create svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-create-text {
+            font-size: 9px;
+            color: #333333;
+            line-height: 10.8px;
+            margin-top: -1px;
+        }
+
+        /* Search bar */
+        .search-bar {
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid rgba(255, 255, 255, 1);
+            border-radius: 9px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 9px;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1;
+            font-size: 14px;
+            color: #999999;
+            background: transparent;
+            border: none;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #999999;
+        }
+
+        .search-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            flex-shrink: 0;
+        }
+
+        /* Category card */
+        .category-card {
+            width: 100%;
+            height: 189px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .category-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            border: 1px solid #FFF;
+            background: linear-gradient(135deg, rgba(255, 175, 27, 0.40) 0%, rgba(255, 64, 64, 0.40) 100%), #FFF;
+            z-index: 0;
+        }
+
+        .category-header {
+            position: relative;
+            z-index: 1;
+            height: 37px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .category-title-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-underline {
+            position: absolute;
+            bottom: -2px;
+            left: 30px;
+            width: 38px;
+            height: 8px;
+        }
+
+        .category-title {
+            color: #333;
+            font-family: "PingFang SC";
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 120%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-featured {
+            margin-left: auto;
+            position: relative;
+            width: 176px;
+            height: 68px;
+        }
+
+        .featured-text {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            font-family: D-DIN;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 120%;
+            letter-spacing: 2.363px;
+            opacity: 0.5;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 11.63%, rgba(255, 255, 255, 0.60) 76.74%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1;
+        }
+
+        .featured-icon {
+            width: 68px;
+            height: 68px;
+            position: absolute;
+            top: 0;
+            margin-top: 14px;
+            right: 10px;
+            z-index: 2;
+        }
+
+        .category-inner {
+            position: relative;
+            z-index: 1;
+            width: calc(100% - 2px);
+            height: 151px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 175, 27, 0.20) 0%, rgba(255, 64, 64, 0.20) 100%), #FFF;
+            backdrop-filter: blur(2px);
+            margin: 0 1px 1px 1px;
+            padding: 18px 20px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 1);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 15px;
+            color: #333333;
+            line-height: 18px;
+            white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Card list section */
+        .card-section {
+            background: rgba(255, 255, 255, 1);
+            border: 1px solid rgba(255, 255, 255, 1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            height: 37px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .section-header.orange {
+            background: rgba(249, 138, 40, 0.25);
+        }
+
+        .section-header.porsche {
+            background: rgba(199, 198, 255, 0.4);
+        }
+
+        .section-header.yellow {
+            background: rgba(248, 184, 64, 0.25);
+        }
+
+        .section-header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            width: 100%;
+        }
+
+        .section-underline {
+            position: absolute;
+            z-index: -1;
+            display: flex;
+            align-items: center;
+            left: -35px;
+            bottom: -6px;
+            pointer-events: none;
+        }
+
+        .section-header.orange .section-underline {
+            left: 28px;
+            bottom: 24px;
+        }
+
+        .section-header.porsche .section-underline {
+            left: 132px;
+            bottom: 24px;
+        }
+
+        .section-header.yellow .section-underline {
+            left: 28px;
+            bottom: 25px;
+        }
+
+        .section-header.porsche .section-underline path {
+            stroke: #A39BEE;
+        }
+
+        .section-header.yellow .section-underline path {
+            stroke: #f8b840;
+        }
+
+        .section-title {
+            color: #333;
+            font-family: "PingFang SC";
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 37px;
+            white-space: nowrap;
+        }
+
+        .title-star-icon {
+            width: 18px;
+            height: 18px;
+            margin: 0 4px;
+            flex-shrink: 0;
+        }
+
+        .section-badge {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        /* .section-header.orange .section-badge {
+            margin-left: 70px;
+        } */
+
+        .section-badge-text {
+            font-size: 36px;
+            font-weight: 700;
+            font-family: 'D-DIN', sans-serif;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2.36px;
+            line-height: 37px;
+            position: relative;
+            z-index: 1;
+            margin-right: -30px;
+        }
+
+        .section-badge-img {
+            width: 60px;
+            height: 60px;
+            margin-left: -40px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header.yellow .section-badge-img {
+            margin-top: 16px;
+        }
+
+        .cards-container {
+            padding: 12px;
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            position: relative;
+            z-index: 20;
+            width: 100%;
+        }
+
+        .cards-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-column {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex-shrink: 0;
+            min-width: 297px;
+        }
+
+        .card {
+            display: flex;
+            padding: 12px 12px 9px 12px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            border-radius: 12px;
+            border: 1px solid #EEE;
+            background: #FFF;
+            width: 297px;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .follow-btn {
+            width: 54px;
+            height: 24px;
+            background: linear-gradient(135deg, #ff724b 0%, #e62828 100%);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+
+        .follow-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .follow-btn span {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 14.4px;
+        }
+
+        .card-user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .card-user-img {
+            width: 45px;
+            height: 42px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .card-user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card-user-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333333;
+            line-height: 18px;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #999999;
+            line-height: 18px;
+            margin-top: -3px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #666666;
+            line-height: 19.5px;
+        }
+
+        /* Ranking section */
+        .ranking-list {
+            padding: 12px 12px 12px 21px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ranking-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333333;
+            line-height: 18px;
+        }
+
+        .ranking-arrow {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 375px) {
+            .page {
+                max-width: 100%;
+            }
+        }
+
+        @media (min-width: 376px) {
+            .page {
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Background -->
+        <div class="background">
+            <div class="ellipse ellipse-1"></div>
+            <div class="ellipse ellipse-2"></div>
+            <div class="ellipse ellipse-3"></div>
+        </div>
+
+        <!-- Page Header (Sticky) -->
+        <div class="page-header" id="pageHeader">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="nav-content">
+                    <div class="nav-back">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 18L9 12L15 6" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="nav-title">兴趣广场</div>
+                    <div class="nav-create">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.3202 5.34063C6.38423 3.12778 9.64069 2.91006 11.9364 4.68438L11.9882 4.72539L12.035 4.68828C14.2908 2.94233 17.4726 3.11979 19.5399 5.22149L19.6532 5.34063C20.6978 6.45988 21.3349 7.97772 21.4725 9.57695C21.5199 10.1272 21.1117 10.6116 20.5614 10.659C20.0113 10.7063 19.5268 10.2989 19.4794 9.74883C19.3789 8.58147 18.9193 7.4859 18.1903 6.70488C16.7241 5.13198 14.381 5.09902 12.8798 6.60528L12.785 6.70391L12.7206 6.77227C12.3468 7.17431 11.7246 7.19671 11.3231 6.8377L11.2616 6.77813L11.1923 6.70488C9.69369 5.0982 7.28103 5.09867 5.78309 6.70488C4.3938 8.19723 4.10403 10.4907 5.0536 12.5818C5.66873 13.9324 6.57879 15.1805 7.76844 16.3084C8.78856 17.272 9.93397 18.0891 11.161 18.7293L11.4345 18.8631L11.4911 18.8885L11.5458 18.9168L11.5858 18.9344C11.8396 19.0277 12.2625 19.0201 12.5018 18.9207L12.5673 18.8885L12.6327 18.8523L12.6991 18.8221L12.8075 18.7654L12.9638 18.6785C13.2601 18.5093 13.5697 18.3156 13.8847 18.1023C14.0165 18.0122 14.1471 17.92 14.2763 17.826C14.7227 17.501 15.3486 17.5994 15.6737 18.0457C15.9988 18.4922 15.9005 19.1181 15.454 19.4432C15.3088 19.5488 15.1616 19.6528 15.0097 19.7566C14.6497 20.0004 14.2965 20.2211 13.9501 20.4188L13.746 20.5311C13.7143 20.548 13.6834 20.5644 13.6532 20.5799L13.5253 20.6424L13.4725 20.6727C12.6713 21.088 11.5256 21.1091 10.7001 20.7303L10.6532 20.7078L10.5858 20.6775L10.5184 20.6414L10.2479 20.5086C8.84523 19.7769 7.54873 18.8528 6.39344 17.7615C5.02049 16.4598 3.95753 15.0022 3.23231 13.41C1.95948 10.6069 2.35962 7.44638 4.3202 5.34063Z" fill="#333333"/>
+                            <path d="M18.5 11.25C19.0272 11.25 19.4589 11.6584 19.4971 12.1758L19.5 12.25V14.25H21.5C22.0523 14.25 22.5 14.6977 22.5 15.25C22.5 15.7771 22.0925 16.2087 21.5752 16.2471L21.5 16.25H19.5V18.25C19.5 18.8023 19.0523 19.25 18.5 19.25C17.9729 19.2499 17.5411 18.8416 17.5029 18.3242L17.5 18.25V16.25H15.5C14.9478 16.2499 14.5 15.8022 14.5 15.25C14.5 14.7228 14.9084 14.2911 15.4258 14.2529L15.5 14.25H17.5V12.25C17.5 11.6978 17.9479 11.2501 18.5 11.25Z" fill="#E62828"/>
+                        </svg>
+                        <span class="nav-create-text">创建关注</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="7" stroke="#999999" stroke-width="2"/>
+                    <path d="M16 16L21 21" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="请输入要搜索的兴趣">
+                <span class="search-text">搜索</span>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Category Card -->
+            <div class="category-card">
+                <div class="category-card-bg"></div>
+                <div class="category-header">
+                    <div class="category-title-wrapper">
+                        <span class="category-title">分类导航</span>
+                        <img class="category-underline" src="assets/vector-11.svg" alt="underline">
+                    </div>
+                    <div class="category-featured">
+                        <span class="featured-text">FEATURED</span>
+                        <img class="featured-icon" src="assets/icon-star.png" alt="star">
+                    </div>
+                </div>
+                <div class="category-inner">
+                    <div class="category-row">
+                        <span class="tag">数码</span>
+                        <span class="tag">游戏</span>
+                        <span class="tag">AI</span>
+                        <span class="tag">旅行</span>
+                        <span class="tag">文娱</span>
+                    </div>
+                    <div class="category-row">
+                        <span class="tag">手工</span>
+                        <span class="tag">美食</span>
+                        <span class="tag">运动</span>
+                        <span class="tag">宠物</span>
+                        <span class="tag">摄影</span>
+                    </div>
+                    <div class="category-row">
+                        <span class="tag">美护</span>
+                        <span class="tag">穿搭</span>
+                        <span class="tag">家居</span>
+                        <span class="tag">阅读</span>
+                        <span class="tag">音乐</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- For You Section -->
+            <div class="card-section">
+                <div class="section-header orange">
+                    <div class="section-header-content">
+                        <span class="section-title">为你推荐</span>
+                        <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        <div class="section-badge">
+                            <span class="section-badge-text">FOR YOU</span>
+                            <img class="section-badge-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ada8af74-0d90-4010-be90-31c206e4350e" alt="avatar">
+                        </div>
+                    </div>
+                </div>
+                <div class="cards-container">
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7261eb72-f131-44a2-afd5-07794e6151e8" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">艺术展览打卡</span>
+                                        <span class="card-subtitle">12.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">探展日常，感受艺术温度</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/739e8df5-fb7a-4815-a98e-869bd9601a83" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">AI应用探索</span>
+                                        <span class="card-subtitle">1.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">发现AI新玩法，体验智能创造的魅力</p>
+                        </div>
+                    </div>
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/77e671bc-480d-447f-9e20-06b8a84f390d" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">艺术展览打卡</span>
+                                        <span class="card-subtitle">12.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">探展日常，感受艺术温度</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ac9b5a41-e225-4e2d-b77d-d6ead05ba704" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">AI应用探索</span>
+                                        <span class="card-subtitle">1.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">探索生活美学，发现日常之美</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Porsche Section -->
+            <div class="card-section">
+                <div class="section-header porsche">
+                    <div class="section-header-content">
+                        <span class="section-title">更多</span>
+                        <img class="title-star-icon" src="assets/icon-topic-star.svg" alt="">
+                        <span class="section-title">保时捷类似内容</span>
+                        <img class="section-underline" src="assets/vector-12.svg" alt="">
+                        <div class="section-badge">
+                            <span class="section-badge-text">Hobbies</span>
+                            <img class="section-badge-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/58dea496-ed4d-4013-aa74-ff31e06fbec7" alt="star">
+                        </div>
+                    </div>
+                </div>
+                <div class="cards-container">
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5cad6bd2-1988-449d-aa5f-8ec3c2ad68e1" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">保时捷车友</span>
+                                        <span class="card-subtitle">12.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">保时捷911 GT3 RS 评测</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/79bd3ca1-e9b7-4a35-8dbb-3296273681ea" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">赛道之王</span>
+                                        <span class="card-subtitle">1.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">纽北圈速纪录分享</p>
+                        </div>
+                    </div>
+                    <div class="card-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8a1e6247-e5e2-42ce-8a0e-f64708d0f056" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">跑车文化</span>
+                                        <span class="card-subtitle">12.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">保时捷历史与发展</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-user">
+                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/dec28dec-7572-46c7-92b2-43d42768efa7" alt="user">
+                                    <div class="card-user-info">
+                                        <span class="card-user-name">改装达人</span>
+                                        <span class="card-subtitle">1.5w人关注</span>
+                                    </div>
+                                </div>
+                                <div class="follow-btn">
+                                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7.5 3.5V11.5M3.5 7.5H11.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>关注</span>
+                                </div>
+                            </div>
+                            <p class="card-desc">保时捷改装指南</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ranking Section -->
+            <div class="card-section">
+                <div class="section-header yellow">
+                    <div class="section-header-content">
+                        <span class="section-title">兴趣排行</span>
+                        <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        <div class="section-badge">
+                            <span class="section-badge-text">RANK</span>
+                            <img class="section-badge-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5d536037-3d3b-425a-977d-66312333e56b" alt="trophy">
+                        </div>
+                    </div>
+                </div>
+                <div class="ranking-list">
+                    <div class="ranking-item">
+                        <span class="ranking-name">数码捡漏</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">游戏攻略</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">AI绘画</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">旅行攻略</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">美食探店</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">摄影技巧</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">运动健身</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">宠物日常</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="ranking-name">音乐分享</span>
+                        <svg class="ranking-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 3L10 8L6 13" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enable horizontal scrolling with mouse wheel
+        document.querySelectorAll('.cards-container').forEach(container => {
+            container.addEventListener('wheel', (e) => {
+                if (e.deltaY !== 0) {
+                    e.preventDefault();
+                    container.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+        });
+
+        // Sticky header scroll detection
+        const pageHeader = document.getElementById('pageHeader');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            // Add/remove 'is-scrolled' class based on scroll position
+            if (scrollY > 10) {
+                pageHeader.classList.add('is-scrolled');
+            } else {
+                pageHeader.classList.remove('is-scrolled');
+            }
+
+            lastScrollY = scrollY;
+        }, { passive: true });
+    </script>
+</body>
+</html>
