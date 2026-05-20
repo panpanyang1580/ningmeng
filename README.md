@@ -12,5 +12,3 @@
 ## 项目说明
 
 用于兴趣社区页面展示与活动运营。
-
-## new-homepage branch test
