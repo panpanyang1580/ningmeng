@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+*.code-workspace
