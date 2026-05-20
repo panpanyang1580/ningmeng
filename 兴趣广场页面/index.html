@@ -317,7 +317,7 @@
             height: 37px;
             display: flex;
             align-items: center;
-            padding: 0 15px;
+            padding: 0 20px 0 15px;
             position: relative;
             z-index: 10;
             overflow: hidden;
@@ -344,29 +344,19 @@
             width: 100%;
         }
 
+        .section-title-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
         .section-underline {
             position: absolute;
             z-index: -1;
-            display: flex;
-            align-items: center;
-            left: -35px;
-            bottom: -6px;
+            bottom: 5px;
+            right: 0;
             pointer-events: none;
-        }
-
-        .section-header.orange .section-underline {
-            left: 28px;
-            bottom: 24px;
-        }
-
-        .section-header.porsche .section-underline {
-            left: 132px;
-            bottom: 24px;
-        }
-
-        .section-header.yellow .section-underline {
-            left: 28px;
-            bottom: 25px;
+            width: 38px;
+            height: 8px;
         }
 
         .section-header.porsche .section-underline path {
@@ -396,7 +386,7 @@
         .section-badge {
             margin-left: auto;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             position: relative;
             flex-shrink: 0;
         }
@@ -417,20 +407,33 @@
             line-height: 37px;
             position: relative;
             z-index: 1;
-            margin-right: -30px;
+            margin-right: 0;
         }
 
         .section-badge-img {
-            width: 60px;
-            height: 60px;
-            margin-left: -40px;
-            margin-top: 12px;
+            width: 39px;
+            height: 30px;
+            margin-left: -30px;
+            margin-right: 25px;
             position: relative;
             z-index: 2;
         }
 
+        .section-header.orange .section-badge-img {
+            margin-right: 10px;
+        }
+
+        .section-header.porsche .section-badge-img {
+            width: 37px;
+            height: 30px;
+            margin-left: -40px;
+            margin-right: 35px;
+        }
+
         .section-header.yellow .section-badge-img {
-            margin-top: 16px;
+            width: 39px;
+            height: 31.5px;
+            margin-right: 15px;
         }
 
         .cards-container {
@@ -666,11 +669,13 @@
             <div class="card-section">
                 <div class="section-header orange">
                     <div class="section-header-content">
-                        <span class="section-title">为你推荐</span>
-                        <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        <div class="section-title-wrapper">
+                            <span class="section-title">为你推荐</span>
+                            <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        </div>
                         <div class="section-badge">
                             <span class="section-badge-text">FOR YOU</span>
-                            <img class="section-badge-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ada8af74-0d90-4010-be90-31c206e4350e" alt="avatar">
+                            <img class="section-badge-img" src="assets/badge-for-you.png" alt="avatar">
                         </div>
                     </div>
                 </div>
@@ -679,7 +684,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7261eb72-f131-44a2-afd5-07794e6151e8" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-art-1.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">艺术展览打卡</span>
                                         <span class="card-subtitle">12.5w人关注</span>
@@ -697,7 +702,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/739e8df5-fb7a-4815-a98e-869bd9601a83" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-ai-1.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">AI应用探索</span>
                                         <span class="card-subtitle">1.5w人关注</span>
@@ -717,7 +722,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/77e671bc-480d-447f-9e20-06b8a84f390d" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-art-2.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">艺术展览打卡</span>
                                         <span class="card-subtitle">12.5w人关注</span>
@@ -735,7 +740,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ac9b5a41-e225-4e2d-b77d-d6ead05ba704" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-ai-2.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">AI应用探索</span>
                                         <span class="card-subtitle">1.5w人关注</span>
@@ -760,11 +765,13 @@
                     <div class="section-header-content">
                         <span class="section-title">更多</span>
                         <img class="title-star-icon" src="assets/icon-topic-star.svg" alt="">
-                        <span class="section-title">保时捷类似内容</span>
-                        <img class="section-underline" src="assets/vector-12.svg" alt="">
+                        <div class="section-title-wrapper">
+                            <span class="section-title">保时捷类似内容</span>
+                            <img class="section-underline" src="assets/vector-12.svg" alt="">
+                        </div>
                         <div class="section-badge">
                             <span class="section-badge-text">Hobbies</span>
-                            <img class="section-badge-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/58dea496-ed4d-4013-aa74-ff31e06fbec7" alt="star">
+                            <img class="section-badge-img" src="assets/badge-porsche.png" alt="star">
                         </div>
                     </div>
                 </div>
@@ -773,7 +780,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5cad6bd2-1988-449d-aa5f-8ec3c2ad68e1" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-1.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">保时捷车友</span>
                                         <span class="card-subtitle">12.5w人关注</span>
@@ -791,7 +798,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/79bd3ca1-e9b7-4a35-8dbb-3296273681ea" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-2.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">赛道之王</span>
                                         <span class="card-subtitle">1.5w人关注</span>
@@ -811,7 +818,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8a1e6247-e5e2-42ce-8a0e-f64708d0f056" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-3.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">跑车文化</span>
                                         <span class="card-subtitle">12.5w人关注</span>
@@ -829,7 +836,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-user">
-                                    <img class="card-user-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/dec28dec-7572-46c7-92b2-43d42768efa7" alt="user">
+                                    <img class="card-user-img" src="assets/avatar-porsche-4.png" alt="user">
                                     <div class="card-user-info">
                                         <span class="card-user-name">改装达人</span>
                                         <span class="card-subtitle">1.5w人关注</span>
@@ -852,11 +859,13 @@
             <div class="card-section">
                 <div class="section-header yellow">
                     <div class="section-header-content">
-                        <span class="section-title">兴趣排行</span>
-                        <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        <div class="section-title-wrapper">
+                            <span class="section-title">兴趣排行</span>
+                            <img class="section-underline" src="assets/vector-11.svg" alt="">
+                        </div>
                         <div class="section-badge">
                             <span class="section-badge-text">RANK</span>
-                            <img class="section-badge-img" src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5d536037-3d3b-425a-977d-66312333e56b" alt="trophy">
+                            <img class="section-badge-img" src="assets/badge-rank.png" alt="trophy">
                         </div>
                     </div>
                 </div>
